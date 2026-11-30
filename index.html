@@ -1940,7 +1940,17 @@
               iconAnchor: [17, 34],
               popupAnchor: [0, -32]
             });
-
+const planRaw = String(com?.plan || com?.nivelPlan || com?.planActual || com?.suscripcion?.plan || "").toLowerCase();
+const esPremium = Boolean(com?.esPremium || com?.premium) || planRaw.includes("premium");
+let iconoMarcador = iconoDiv;
+if (esPremium && iconoDiv && iconoDiv.options && typeof iconoDiv.options.html === "string") {
+  const badgeDorado = `<div style="position:relative;display:inline-flex;flex-direction:column;align-items:center;transform:translateY(-14px);"><span style="background:linear-gradient(135deg,#f6d365 0%,#d4af37 55%,#9e7616 100%);color:#1b1304;font-size:9px;font-weight:800;letter-spacing:0.6px;padding:1px 6px;border-radius:999px;border:1px solid #fff3b0;box-shadow:0 2px 6px rgba(0,0,0,0.45);margin-bottom:2px;white-space:nowrap;line-height:1.25;">DESTACADO</span>${iconoDiv.options.html}</div>`;
+  iconoMarcador = L.divIcon({
+    ...iconoDiv.options,
+    html: badgeDorado,
+    className: iconoDiv.options.className || ""
+  });
+}
             const marcador = L.marker([lat, lng], { icon: iconoDiv }).addTo(window._veaMarcadoresFiltrados);
             const esc = typeof escaparHTML === "function" ? escaparHTML : (s) => String(s ?? "");
             const nombre = esc(com.nombreComercio || "Comercio");
