@@ -2139,10 +2139,12 @@ inicializarMapaPrincipal();
   if (typeof inputBuscarComercio !== "undefined" && inputBuscarComercio) {
     let cajaSug = document.getElementById("sugerencias-rubro-vea");
     if (!cajaSug) {
-      cajaSug = document.createElement("div");
-      cajaSug.id = "sugerencias-rubro-vea";
-      cajaSug.style.cssText = "display:none; margin-top:6px; background:#0f2e22; border:1px solid #40916c; border-radius:10px; padding:6px 10px; color:#ecfdf5; font-size:13px;";
-      inputBuscarComercio.insertAdjacentElement("afterend", cajaSug);
+     cajaSug = document.createElement("div");
+cajaSug.id = "sugerencias-rubro-vea";
+cajaSug.style.cssText =
+  "display:none; width:100%; margin-top:6px; background:#0f2e22; border:1px solid #40916c; border-radius:10px; padding:6px 10px; color:#ecfdf5; font-size:13px; position:relative; z-index:30; box-sizing:border-box;";
+const hostBuscador = inputBuscarComercio.closest(".header-search") || inputBuscarComercio;
+hostBuscador.insertAdjacentElement("afterend", cajaSug);
     }
 
     const actualizarSugerencia = () => {

@@ -2392,18 +2392,15 @@
     document.getElementById("btn-abrir-rubros-mapa")?.addEventListener("click", () => abrirVistaAislada("rubros"));
     document.getElementById("btn-volver-rubros")?.addEventListener("click", irAInicioLimpio);
     document.getElementById("btn-rubro-todos")?.addEventListener("click", () => {
+     
       rubroActivo = "";
       construirListadoRubros();
       sincronizarVistaYMapa();
       irAInicioLimpio();
     });
     document.getElementById("buscar-comercio")?.addEventListener("input", ejecutarBusquedaInput);
-    document.getElementById("buscar-comercio")?.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") {
-        e.preventDefault();
-        ejecutarBusquedaInput();
-      }
-    });
+document.getElementById("buscar-comercio")?.addEventListener("keydown", (e) => {
+  });
     document.getElementById("btn-limpiar-busqueda")?.addEventListener("click", () => {
       ejecutarBusquedaInput();
     });
@@ -2417,7 +2414,21 @@
     document.getElementById("btn-cerrar-perfil")?.addEventListener("click", irAInicioLimpio);
     document.getElementById("btn-cerrar-vidriera")?.addEventListener("click", irAInicioLimpio);
     document.getElementById("btn-cerrar-sesion")?.addEventListener("click", irAInicioLimpio);
+ const buscarInputEl = document.getElementById("buscar-comercio");
+if (buscarInputEl) {
+  buscarInputEl.addEventListener("input", (e) => {
+    if (e.isComposing) return;
+    ejecutarBusquedaInput();
+  });
 
+  buscarInputEl.addEventListener("keydown", (e) => {
+    if (e.isComposing) return;
+    if (e.key === "Enter") {
+      e.preventDefault();
+      ejecutarBusquedaInput();
+    }
+  });
+}
     document.getElementById("btn-abrir-planes-home")?.addEventListener("click", irASuscripciones);
     document.getElementById("btn-ir-planes-perfil")?.addEventListener("click", irASuscripciones);
     document.getElementById("btn-ir-planes-vidriera")?.addEventListener("click", () => {
