@@ -1,0 +1,22 @@
+{
+  "name": "V.E.A. - Vidrieras Electrónicas Argentina",
+  "short_name": "V.E.A.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#144535",
+  "theme_color": "#144535",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
