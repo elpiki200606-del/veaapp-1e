@@ -1951,7 +1951,7 @@ if (esPremium && iconoDiv && iconoDiv.options && typeof iconoDiv.options.html ==
     className: iconoDiv.options.className || ""
   });
 }
-            const marcador = L.marker([lat, lng], { icon: iconoDiv }).addTo(window._veaMarcadoresFiltrados);
+            const marcador = L.marker([lat, lng], { icon: iconoMarcador }).addTo(window._veaMarcadoresFiltrados);
             const esc = typeof escaparHTML === "function" ? escaparHTML : (s) => String(s ?? "");
             const nombre = esc(com.nombreComercio || "Comercio");
             const idAttr = esc(com.id || "");
