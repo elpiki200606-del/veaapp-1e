@@ -2623,5 +2623,34 @@ if (buscarInputEl) {
     }
   });
 </script>
+<div id="vea-install-banner" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;z-index:99999;background:#0d3b26;color:#fff;padding:12px 14px;border-radius:10px;border:1px solid #d4af37;box-shadow:0 6px 20px rgba(0,0,0,.45);align-items:center;justify-content:space-between;gap:10px;">
+  <span style="font-size:14px;font-weight:700;">Instalar aplicación V.E.A.</span>
+  <button id="vea-install-btn" type="button" style="background:#d4af37;color:#0d3b26;border:none;padding:9px 14px;border-radius:8px;font-weight:800;cursor:pointer;">Instalar aplicación</button>
+</div>
+<script>
+(() => {
+  let promptInstalacion = null;
+  const barra = document.getElementById('vea-install-banner');
+  const boton = document.getElementById('vea-install-btn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    promptInstalacion = e;
+    if (barra) barra.style.display = 'flex';
+  });
+
+  boton?.addEventListener('click', async () => {
+    if (!promptInstalacion) return;
+    promptInstalacion.prompt();
+    await promptInstalacion.userChoice;
+    promptInstalacion = null;
+    if (barra) barra.style.display = 'none';
+  });
+
+  window.addEventListener('appinstalled', () => {
+    if (barra) barra.style.display = 'none';
+  });
+})();
+</script>
 </body>
 </html>
