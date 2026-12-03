@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>V.E.A. | Vidrieras Electrónicas Argentinas</title>
+  <title>V.E.N. | Vidrieras Electrónicas Nacionales</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="style.css">
@@ -817,8 +817,8 @@
   <header class="app-header">
     <div class="header-top-row">
       <div class="app-header-brand">
-        <h1>V.E.A.</h1>
-        <p>VIDRIERAS ELECTRÓNICAS<br>ARGENTINAS</p>
+        <h1>V.E.N.</h1>
+        <p>VIDRIERAS ELECTRÓNICAS<br>NACIONALES</p>
         <span id="estado-app"></span>
         <small id="detalle-conexion"></small>
       </div>
@@ -858,7 +858,7 @@
   </header>
 
   <div id="chrome-inicio" class="barra-red-susc">
-    <span>✨ Red Comercial Geolocalizada — Sumate a V.E.A. desde <strong>USD 5</strong> mensuales.</span>
+    <span>✨ Red Comercial Geolocalizada — Sumate a V.E.N. desde <strong>USD 5</strong> mensuales.</span>
     <button type="button" id="btn-abrir-planes-home">💳 Suscripciones</button>
   </div>
 
@@ -873,7 +873,7 @@
             <div class="banner-premium-info">
               <div class="banner-premium-top">
                 <span class="banner-premium-tag">★ PREMIUM</span>
-                <span id="banner-premium-comercio" class="banner-premium-comercio">Vidrieras Destacadas V.E.A.</span>
+                <span id="banner-premium-comercio" class="banner-premium-comercio">Vidrieras Destacadas V.E.N.</span>
               </div>
               <span id="banner-premium-texto" class="banner-premium-texto">Primer mes gratis en Plan Premium · Tocá para ver vidrieras</span>
             </div>
@@ -1214,7 +1214,7 @@
       <p id="mensaje-vidriera" class="mensaje-estado" aria-live="polite"></p>
 
       <div id="bloque-suscripciones-vidriera" class="planes-box">
-        <h3 style="color:var(--verde); margin-bottom:4px;">💳 Suscripciones V.E.A. (Básica, Estándar y Premium)</h3>
+        <h3 style="color:var(--verde); margin-bottom:4px;">💳 Suscripciones V.E.N. (Básica, Estándar y Premium)</h3>
         <p class="subtexto">Promo lanzamiento (3 meses): primer mes gratis al registrarte en Plan Premium.</p>
         <div class="planes-grid">
           <div class="plan-card">
@@ -1384,10 +1384,10 @@
       "Peluquería": ["peluqueria", "peluquería", "corte", "tintura", "peinado", "pelo"],
       "Spa": ["spa", "masaje", "masajes", "relax", "relajacion", "relajación", "sauna"],
       "Veterinaria": ["veterinaria", "perro", "perros", "gato", "gatos", "mascota", "mascotas", "vacuna"],
-      "Farmacia": ["farmacia", "remedio", "remedios", "medicamento", "medicamentos", "perfumeria"],
-      "Kiosco": ["kiosco", "golosina", "alfajor", "cigarrillo", "gaseosa", "agua"],
-      "Maxikiosco": ["maxikiosco", "kiosco", "golosina", "bebida", "snack"],
-      "Almacén": ["almacen", "almacén", "yerba", "azucar", "azúcar", "fideos", "aceite", "arroz"],
+      "Farmacia": ["farmacia", "remedio","toallitas","pañales","antibioticos", "aspirina", "remedios", "preservativos", "medicamentos", "perfumeria"],
+      "Kiosco": ["kiosco", "golosina", "alfajor", "cigarrillo", "caramelos", "chocolate", "gaseosa", "agua"],
+      "Maxikiosco": ["maxikiosco", "kiosco", "alfajor", "cigarrillo", "caramelos", "chocolate", "gaseosa", "agua", "golosina", "bebida", "snack"],
+      "Almacén": ["almacen", "almacén", "yerba", "azucar", "azúcar", "fideos", "aceite", "fiambre", "vino","pan", "queso", "pure de tomate", "arroz"],
       "Hoteles": ["hotel", "hoteles", "alojamiento", "habitacion", "habitación", "hospedaje", "posada"],
       "Mayorista / Distribuidora": [
         "mayorista", "distribuidora", "distribuidor", "por mayor",
@@ -1587,7 +1587,7 @@
       const slides = [];
 
       candidatos.forEach((com) => {
-        const nombre = String(com.nombreComercio || com.nombre || "Comercio V.E.A.").trim();
+        const nombre = String(com.nombreComercio || com.nombre || "Comercio V.E.N.").trim();
         const fachada = com.fachada || com.fotoFachada || com.imagen || "";
         const rubro = String(com.rubro || com.categoria || "").trim();
         const ico = obtenerIconoRubro(com);
@@ -1640,7 +1640,7 @@
       slidesPremiumActuales = slides;
 
       if (!slides.length) {
-        bannerPremiumComercioEl.textContent = "Vidrieras Destacadas V.E.A.";
+        bannerPremiumComercioEl.textContent = "Vidrieras Destacadas V.E.N.";
         bannerPremiumTextoEl.textContent = "1er mes gratis en Plan Premium · Ferretería, cerveza, ropa, calzados y más";
         if (bannerPremiumImgEl) {
           bannerPremiumImgEl.classList.add("hidden");
@@ -2078,7 +2078,7 @@ if (esPremium && iconoDiv && iconoDiv.options && typeof iconoDiv.options.html ==
       listaResenasEl.innerHTML = resenas.map((r) => {
         const est = Math.max(1, Math.min(5, Math.round(Number(r.estrellas) || 5)));
         const estrellasTxt = "★".repeat(est) + "☆".repeat(5 - est);
-        const autor = esc(r.autor || "Usuario V.E.A.");
+        const autor = esc(r.autor || "Usuario V.E.N.");
         const comentario = esc(r.comentario || "");
         return `
           <div class="resena-card">
@@ -2125,7 +2125,7 @@ if (esPremium && iconoDiv && iconoDiv.options && typeof iconoDiv.options.html ==
       const comentarioInput = document.getElementById("input-comentario-resena");
       const comentario = (comentarioInput?.value || "").trim();
       const nombreAutor = (typeof usuarioActual !== "undefined" && usuarioActual)
-        ? (usuarioActual.displayName || usuarioActual.email?.split("@")[0] || "Usuario V.E.A.")
+        ? (usuarioActual.displayName || usuarioActual.email?.split("@")[0] || "Usuario V.E.N.")
         : "Visitante";
 
       const nuevaResena = {
@@ -2181,9 +2181,30 @@ if (esPremium && iconoDiv && iconoDiv.options && typeof iconoDiv.options.html ==
           empujarEstadoVidrieraAbierta();
           cargarResenasDeComercio(comercio);
           setTimeout(() => {
-            limpiarTodosLosPinesDelMapa(window._veaMarcadoresFiltrados || null);
-            podarTarjetasNoCoincidentesEnLista(obtenerComerciosFiltrados());
-          }, 80);
+            
+const lngFijo = Number(comercio?.lng ?? comercio?.longitude);
+const latFijo = Number(comercio?.lat ?? comercio?.latitude);
+if (typeof mapaPrincipal !== "undefined" && mapaPrincipal && Number.isFinite(latFijo) && Number.isFinite(lngFijo)) {
+  if (!window._veaPinVidrieraFijo) {
+    window._veaPinVidrieraFijo = L.layerGroup().addTo(mapaPrincipal);
+  }
+  window._veaPinVidrieraFijo.clearLayers();
+  const iconoFijo = (typeof obtenerIconoRubro === "function")
+    ? L.divIcon({
+        className: "",
+        html: `<div class="vea-pin-rubro"><span>${obtenerIconoRubro(comercio)}</span></div>`,
+        iconSize: [34, 34],
+        iconAnchor: [17, 34],
+        popupAnchor: [0, -32]
+      })
+    : undefined;
+  L.marker([latFijo, lngFijo], iconoFijo ? { icon: iconoFijo } : undefined)
+    .bindPopup(`<strong>${comercio?.nombreComercio || "Comercio"}</strong>`)
+    .addTo(window._veaPinVidrieraFijo);
+  mapaPrincipal.setView([latFijo, lngFijo], Math.max(mapaPrincipal.getZoom() || 15, 15));
+}
+            
+          }, 100);
         };
       }
     }, 100);
@@ -2624,7 +2645,7 @@ if (buscarInputEl) {
   });
 </script>
 <div id="vea-install-banner" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;z-index:99999;background:#0d3b26;color:#fff;padding:12px 14px;border-radius:10px;border:1px solid #d4af37;box-shadow:0 6px 20px rgba(0,0,0,.45);align-items:center;justify-content:space-between;gap:10px;">
-  <span style="font-size:14px;font-weight:700;">Instalar aplicación V.E.A.</span>
+  <span style="font-size:14px;font-weight:700;">Instalar aplicación V.E.N.</span>
   <button id="vea-install-btn" type="button" style="background:#d4af37;color:#0d3b26;border:none;padding:9px 14px;border-radius:8px;font-weight:800;cursor:pointer;">Instalar aplicación</button>
 </div>
 <script>

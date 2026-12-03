@@ -2483,7 +2483,7 @@ document.addEventListener("DOMContentLoaded", () => {
     modal.innerHTML =
       '<div style="width:100%;max-width:520px;max-height:85vh;overflow-y:auto;background:#0b2b20;color:#f4f7f5;border:1.5px solid #d4af37;border-radius:14px;padding:18px;box-shadow:0 12px 32px rgba(0,0,0,0.45);">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid rgba(212,175,55,0.35);padding-bottom:10px;margin-bottom:14px;">' +
-          '<h2 style="margin:0;font-size:19px;color:#f3d56b;">Instrucciones de uso — V.E.A.</h2>' +
+          '<h2 style="margin:0;font-size:19px;color:#f3d56b;">Instrucciones de uso — V.E.N.</h2>' +
           '<button id="cerrar-instructivo-x-vea" type="button" aria-label="Cerrar" style="background:transparent;border:1px solid rgba(212,175,55,0.5);color:#f3d56b;border-radius:8px;padding:4px 10px;font-size:15px;font-weight:700;cursor:pointer;">✕</button>' +
         '</div>' +
         '<div style="display:flex;flex-direction:column;gap:12px;font-size:15px;line-height:1.45;">' +
