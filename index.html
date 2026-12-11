@@ -1674,7 +1674,10 @@
       const actual = slidesPremiumActuales[indiceSlidePremium % slidesPremiumActuales.length];
       if (!actual || !actual.comercio) return;
 
-      const com = actual.comercio;
+      const comBase = actual.comercio;
+const com = (typeof comerciosCargados !== "undefined" && Array.isArray(comerciosCargados))
+  ? (comerciosCargados.find(c => String(c.id) === String(comBase?.id)) || comBase)
+  : comBase;
       const lat = Number(com.lat ?? com.latitude);
       const lng = Number(com.lng ?? com.longitude);
       if (typeof mapaPrincipal !== "undefined" && mapaPrincipal && Number.isFinite(lat) && Number.isFinite(lng)) {
