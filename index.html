@@ -1614,13 +1614,45 @@ let ramaEmprendedorSeleccionada = "";
 function aplicarFiltroOficioFinal(oficioElegido) {
   const limpio = String(oficioElegido || "").trim();
   if (!limpio) return;
-  if (typeof cerrarDetalleVidrieraPublica === "function") cerrarDetalleVidrieraPublica();
-  if (typeof window.aplicarFiltroRubro === "function") {
-    window.aplicarFiltroRubro(limpio);
+
+  if (typeof cerrarDetalleVidrieraPublica === "function") {
+    cerrarDetalleVidrieraPublica();
+  }
+
+  if (typeof rubroActivo !== "undefined") {
+    rubroActivo = limpio;
+  }
+  window.rubroActivo = limpio;
+
+  const buscadorEl = document.getElementById("buscar-comercio");
+  if (buscadorEl) {
+    buscadorEl.value = limpio;
+  }
+  if (typeof busquedaActiva !== "undefined") {
+    busquedaActiva = limpio;
+  }
+
+  if (typeof construirListadoRubros === "function") {
+    construirListadoRubros();
+  }
+  if (typeof ejecutarBusquedaInput === "function") {
+    ejecutarBusquedaInput();
+  }
+  if (typeof sincronizarVistaYMapa === "function") {
+    sincronizarVistaYMapa();
   }
   if (typeof irAlInicioLimpio === "function") {
     irAlInicioLimpio();
   }
+
+  setTimeout(() => {
+    if (typeof mapaPrincipal !== "undefined" && mapaPrincipal && typeof mapaPrincipal.invalidateSize === "function") {
+      mapaPrincipal.invalidateSize();
+    }
+    if (typeof aplicarPromoPremiumAUnidades === "function") {
+      aplicarPromoPremiumAUnidades();
+    }
+  }, 220);
 }
 
 function renderSuboficiosDeRama(rama) {
