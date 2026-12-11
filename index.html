@@ -1007,7 +1007,7 @@
         <h2 style="margin:0;">Crear cuenta</h2>
         <button type="button" class="btn" id="btn-volver-registro">← Volver al inicio</button>
       </div>
-      <p class="subtexto">Completá tus datos para registrarte en VEA App.</p>
+      <p class="subtexto">Completá tus datos para registrarte en VEN App.</p>
 
       <form id="form-registro" class="form-grid" novalidate>
         <div class="campo">
@@ -1025,16 +1025,34 @@
           <input type="tel" id="reg-telefono" placeholder="Ej. 11 5555-5555" required>
         </div>
 <div class="campo">
-          <label for="reg-cuil">CUIL</label>
-          <input type="text" id="reg-cuil" placeholder="Ej. 20-12345678-9">
-        </div>
+  <label for="reg-tipo-cuenta">Tipo de cuenta</label>
+  <select id="reg-tipo-cuenta">
+    <option value="">Seleccioná una opción...</option>
+    <option value="comercio">Comercio</option>
+    <option value="emprendedores">Emprendedores</option>
+  </select>
+</div>
 
-        <div class="campo">
-          <label style="display:inline-flex; align-items:center; gap:8px; cursor:pointer;">
-            <input type="checkbox" id="reg-mayorista-check" style="width:auto;">
-            <span>Distribuidora / Mayorista</span>
-          </label>
-        </div>
+<div class="campo hidden" id="reg-oficio-wrap">
+  <label for="reg-oficio">¿Cuál es tu oficio o emprendimiento?</label>
+  <select id="reg-oficio">
+    <option value="">Seleccioná tu oficio / emprendimiento...</option>
+    <option value="Construcción">Construcción</option>
+    <option value="Herrería / Carpintería">Herrería / Carpintería</option>
+    <option value="Climatización">Climatización</option>
+    <option value="Mantenimiento / Hogar">Mantenimiento / Hogar</option>
+    <option value="Automotor">Automotor</option>
+    <option value="Tecnología / Soporte">Tecnología / Soporte</option>
+    <option value="Otro">Otro</option>
+  </select>
+</div>
+
+<div class="campo hidden" id="reg-oficio-otro-wrap">
+  <label for="reg-oficio-otro">Aclará tu oficio o emprendimiento</label>
+  <input type="text" id="reg-oficio-otro" placeholder="Ej. Gasista matriculado, Plomero, Electricista...">
+</div>
+
+      
 
         <div class="campo hidden" id="reg-subrubro-wrap">
           <label for="reg-subrubro">¿De qué es la distribuidora / mayorista?</label>
@@ -2465,7 +2483,32 @@ if (typeof mapaPrincipal !== "undefined" && mapaPrincipal && Number.isFinite(lat
         }
       }
     }
+const regTipoCuentaEl = document.getElementById("reg-tipo-cuenta");
+const regOficioWrapEl = document.getElementById("reg-oficio-wrap");
+const regOficioEl = document.getElementById("reg-oficio");
+const regOficioOtroWrapEl = document.getElementById("reg-oficio-otro-wrap");
+const regOficioOtroEl = document.getElementById("reg-oficio-otro");
 
+function actualizarCamposRegistroEmprendedor() {
+  const esEmprendedor = regTipoCuentaEl?.value === "emprendedores";
+  regOficioWrapEl?.classList.toggle("hidden", !esEmprendedor);
+
+  if (!esEmprendedor) {
+    if (regOficioEl) regOficioEl.value = "";
+    regOficioOtroWrapEl?.classList.add("hidden");
+    if (regOficioOtroEl) regOficioOtroEl.value = "";
+    return;
+  }
+
+  const esOtro = regOficioEl?.value === "Otro";
+  regOficioOtroWrapEl?.classList.toggle("hidden", !esOtro);
+  if (!esOtro && regOficioOtroEl) {
+    regOficioOtroEl.value = "";
+  }
+}
+
+regTipoCuentaEl?.addEventListener("change", actualizarCamposRegistroEmprendedor);
+regOficioEl?.addEventListener("change", actualizarCamposRegistroEmprendedor);
     function irASuscripciones() {
       if (!usuarioActual) {
         abrirVistaAislada("login");
