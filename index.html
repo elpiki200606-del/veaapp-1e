@@ -1684,21 +1684,23 @@ function renderSuboficiosDeRama(rama) {
     renderRamasEmprendedores();
   });
 
-  submenuEmprendedoresEl.querySelectorAll("[data-suboficio]").forEach((btn) => {
-    btn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const esOtro = btn.getAttribute("data-es-otro") === "1";
-      const ramaActual = btn.getAttribute("data-rama") || rama;
-      if (esOtro) {
-        const cajaOtro = document.getElementById("caja-otro-suboficio-rubros");
-        cajaOtro?.classList.remove("hidden");
-        document.getElementById("input-otro-suboficio-rubros")?.focus();
-        return;
-      }
-      const elegido = btn.getAttribute("data-suboficio") || ramaActual;
-      aplicarFiltroOficioFinal(elegido);
-    });
-  });
+  submenuEmprendedoresEl.addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-suboficio]");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (btn.getAttribute("data-es-otro") === "1") {
+      document.getElementById("caja-otro-suboficio-rubros")?.classList.remove("hidden");
+      document.getElementById("input-otro-suboficio-rubros")?.focus();
+      return;
+    }
+
+    const elegido = btn.getAttribute("data-suboficio") || btn.getAttribute("data-rama") || "";
+    if (typeof window.aplicarFiltroOficioFinal === "function") {
+      window.aplicarFiltroOficioFinal(elegido);
+    }
+  }, true);
 
   document.getElementById("btn-confirmar-otro-suboficio")?.addEventListener("click", (e) => {
     e.stopPropagation();
