@@ -1034,17 +1034,22 @@
 </div>
 
 <div class="campo hidden" id="reg-oficio-wrap">
-  <label for="reg-oficio">¿Cuál es tu oficio o emprendimiento?</label>
+  <label for="reg-oficio">¿Cuál es tu rubro de emprendedores?</label>
   <select id="reg-oficio">
-    <option value="">Seleccioná tu oficio / emprendimiento...</option>
-    <option value="Construcción">Construcción</option>
-    <option value="Herrería / Carpintería">Herrería / Carpintería</option>
-    <option value="Climatización">Climatización</option>
-    <option value="Mantenimiento / Hogar">Mantenimiento / Hogar</option>
-    <option value="Automotor">Automotor</option>
-    <option value="Tecnología / Soporte">Tecnología / Soporte</option>
-    <option value="Otro">Otro</option>
+    <option value="">Seleccioná el rubro...</option>
   </select>
+</div>
+
+<div class="campo hidden" id="reg-suboficio-wrap">
+  <label for="reg-suboficio">¿Cuál es tu oficio o especialidad?</label>
+  <select id="reg-suboficio">
+    <option value="">Seleccioná tu oficio...</option>
+  </select>
+</div>
+
+<div class="campo hidden" id="reg-oficio-otro-wrap">
+  <label for="reg-oficio-otro">Aclará tu oficio o emprendimiento</label>
+  <input type="text" id="reg-oficio-otro" placeholder="Ej. Gasista, Plomero, Electricista, Carpintero...">
 </div>
 
 <div class="campo hidden" id="reg-oficio-otro-wrap">
@@ -1159,6 +1164,33 @@
             <option value="">Seleccioná el rubro de tu local...</option>
           </select>
         </div>
+        <div class="campo" id="vid-modo-emp-wrap">
+  <label for="vid-modo-emp">¿Es comercio o emprendimiento / oficio?</label>
+  <select id="vid-modo-emp">
+    <option value="comercio">🏪 Comercio (usa el rubro de arriba)</option>
+    <option value="emprendedores">🛠️ Emprendedores / Oficios</option>
+  </select>
+</div>
+
+<div class="campo hidden" id="vid-rama-emp-wrap">
+  <label for="vid-rama-emp">Rubro de emprendedores</label>
+  <select id="vid-rama-emp">
+    <option value="">Seleccioná un rubro...</option>
+  </select>
+</div>
+
+<div class="campo hidden" id="vid-oficio-emp-wrap">
+  <label for="vid-oficio-emp">Oficio o especialidad (submenú)</label>
+  <select id="vid-oficio-emp">
+    <option value="">Seleccioná el oficio...</option>
+  </select>
+</div>
+
+<div class="campo hidden" id="vid-oficio-otro-emp-wrap">
+  <label for="vid-oficio-otro-emp">Aclarar oficio o emprendimiento</label>
+  <input type="text" id="vid-oficio-otro-emp" placeholder="Ej. Destapador de cañerías, Técnico en heladeras...">
+</div>
+
 <div class="campo hidden" id="vid-subrubro-wrap">
           <label for="vid-subrubro">Subrubro Mayorista / Distribuidora</label>
           <select id="vid-subrubro">
@@ -1496,43 +1528,175 @@
     const chromeInicioEl = document.getElementById("chrome-inicio");
     const vistaRubrosEl = document.getElementById("vista-rubros");
     const listaRubrosDinamicaEl = document.getElementById("lista-rubros-dinamica");
-    const btnEmprendedoresEl = document.getElementById("btn-emprendedores");
+   
+
+
+const ARBOL_EMPRENDEDORES = {
+  "Construcción": {
+    icono: "🏗️",
+    suboficios: [
+      { nombre: "Albañilería", icono: "🧱" },
+      { nombre: "Durlero", icono: "📐" },
+      { nombre: "Pintor", icono: "🖌️" },
+      { nombre: "Silletero / Trabajos en altura", icono: "🪢" },
+      { nombre: "Otro", icono: "✨" }
+    ]
+  },
+  "Herrería / Carpintería": {
+    icono: "🪚",
+    suboficios: [
+      { nombre: "Herrería", icono: "⚒️" },
+      { nombre: "Carpintería", icono: "🪵" },
+      { nombre: "Carpintería de aluminio", icono: "🪟" },
+      { nombre: "Otro", icono: "✨" }
+    ]
+  },
+  "Climatización": {
+    icono: "❄️",
+    suboficios: [
+      { nombre: "Refrigeración hogareña", icono: "🧊" },
+      { nombre: "Refrigeración comercial", icono: "🏪" },
+      { nombre: "Aire acondicionado", icono: "🌬️" },
+      { nombre: "Heladeras", icono: "🥶" },
+      { nombre: "Otro", icono: "✨" }
+    ]
+  },
+  "Mantenimiento / Hogar": {
+    icono: "🏠",
+    suboficios: [
+      { nombre: "Plomero", icono: "🔧" },
+      { nombre: "Electricista", icono: "⚡" },
+      { nombre: "Gasista", icono: "🔥" },
+      { nombre: "Destapador de cañerías", icono: "🚿" },
+      { nombre: "Otro", icono: "✨" }
+    ]
+  },
+  "Automotor": {
+    icono: "🚗",
+    suboficios: [
+      { nombre: "Mecánico", icono: "🔩" },
+      { nombre: "Electricista automotor", icono: "🔋" },
+      { nombre: "Chapista", icono: "🚘" },
+      { nombre: "Otro", icono: "✨" }
+    ]
+  },
+  "Tecnología / Soporte": {
+    icono: "💻",
+    suboficios: [
+      { nombre: "Técnico reparador de PC", icono: "🖥️" },
+      { nombre: "Instalador de PC", icono: "⚙️" },
+      { nombre: "Técnico reparador de celulares", icono: "📱" },
+      { nombre: "Programador", icono: "👨‍💻" },
+      { nombre: "Otro", icono: "✨" }
+    ]
+  },
+  "Otro": {
+    icono: "✨",
+    suboficios: [
+      { nombre: "Otro", icono: "✨" }
+    ]
+  }
+};
+
+// --- 1) VISTA RUBROS: Botón Emprendedores -> Rama -> Submenú de Oficios (sin cerrarse ni volver a la lista vieja) ---
+const btnEmprendedoresEl = document.getElementById("btn-emprendedores");
 const submenuEmprendedoresEl = document.getElementById("submenu-emprendedores");
 
-const OFICIOS_EMPRENDEDORES = [
-  "Construcción",
-  "Herrería / Carpintería",
-  "Climatización",
-  "Mantenimiento / Hogar",
-  "Automotor",
-  "Tecnología / Soporte",
-  "Otro"
-];
+let ramaEmprendedorSeleccionada = "";
 
-function renderSubmenuEmprendedores() {
+function aplicarFiltroOficioFinal(oficioElegido) {
+  const limpio = String(oficioElegido || "").trim();
+  if (!limpio) return;
+  if (typeof cerrarDetalleVidrieraPublica === "function") cerrarDetalleVidrieraPublica();
+  if (typeof window.aplicarFiltroRubro === "function") {
+    window.aplicarFiltroRubro(limpio);
+  }
+  if (typeof irAlInicioLimpio === "function") {
+    irAlInicioLimpio();
+  }
+}
+
+function renderSuboficiosDeRama(rama) {
   if (!submenuEmprendedoresEl) return;
-  submenuEmprendedoresEl.innerHTML = OFICIOS_EMPRENDEDORES.map((oficio) => {
-    const activa = typeof normalizarTexto === "function" && typeof rubroActivo !== "undefined" && normalizarTexto(rubroActivo) === normalizarTexto(oficio) ? " activo" : "";
-    const valorSeguro = oficio.replace(/"/g, "&quot;");
-    return `<button type="button" class="btn-rubro-item${activa}" data-oficio="${valorSeguro}">🛠️ ${oficio}</button>`;
+  const datosRama = ARBOL_EMPRENDEDORES[rama];
+  if (!datosRama) return;
+
+  const listaSub = datosRama.suboficios || [];
+  submenuEmprendedoresEl.innerHTML = `
+    <div style="grid-column: 1 / -1; display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+      <strong>${datosRama.icono} ${rama} — Elegí el oficio:</strong>
+      <button type="button" class="btn" id="btn-volver-ramas-emp">← Volver a rubros</button>
+    </div>
+    ${listaSub.map((item) => {
+      const esOtro = item.nombre === "Otro";
+      const valAttr = esOtro ? "" : item.nombre.replace(/"/g, "&quot;");
+      const labelTxt = esOtro ? `${item.icono} Otro (${rama})` : `${item.icono} ${item.nombre}`;
+      return `<button type="button" class="btn-rubro-item" data-suboficio="${valAttr}" data-es-otro="${esOtro ? "1" : "0"}" data-rama="${rama.replace(/"/g, "&quot;")}">${labelTxt}</button>`;
+    }).join("")}
+    <div id="caja-otro-suboficio-rubros" class="hidden" style="grid-column: 1 / -1; display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+      <input type="text" id="input-otro-suboficio-rubros" placeholder="Escribí el oficio o especialidad..." style="flex:1; min-width:180px;">
+      <button type="button" class="btn" id="btn-confirmar-otro-suboficio">Aplicar</button>
+    </div>
+  `;
+
+  document.getElementById("btn-volver-ramas-emp")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    ramaEmprendedorSeleccionada = "";
+    renderRamasEmprendedores();
+  });
+
+  submenuEmprendedoresEl.querySelectorAll("[data-suboficio]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const esOtro = btn.getAttribute("data-es-otro") === "1";
+      const ramaActual = btn.getAttribute("data-rama") || rama;
+      if (esOtro) {
+        const cajaOtro = document.getElementById("caja-otro-suboficio-rubros");
+        cajaOtro?.classList.remove("hidden");
+        document.getElementById("input-otro-suboficio-rubros")?.focus();
+        return;
+      }
+      const elegido = btn.getAttribute("data-suboficio") || ramaActual;
+      aplicarFiltroOficioFinal(elegido);
+    });
+  });
+
+  document.getElementById("btn-confirmar-otro-suboficio")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const txt = (document.getElementById("input-otro-suboficio-rubros")?.value || "").trim();
+    aplicarFiltroOficioFinal(txt || rama);
+  });
+}
+
+function renderRamasEmprendedores() {
+  if (!submenuEmprendedoresEl) return;
+  ramaEmprendedorSeleccionada = "";
+  const ramas = Object.keys(ARBOL_EMPRENDEDORES);
+
+  submenuEmprendedoresEl.innerHTML = ramas.map((rama) => {
+    const info = ARBOL_EMPRENDEDORES[rama];
+    const segura = rama.replace(/"/g, "&quot;");
+    return `<button type="button" class="btn-rubro-item" data-rama-emp="${segura}">${info.icono} ${rama}</button>`;
   }).join("");
 
-  submenuEmprendedoresEl.querySelectorAll("[data-oficio]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const elegido = btn.getAttribute("data-oficio") || "";
-      if (typeof cerrarDetalleVidrieraPublica === "function") cerrarDetalleVidrieraPublica();
-      if (typeof window.aplicarFiltroRubro === "function") window.aplicarFiltroRubro(elegido);
-      if (typeof irAlInicioLimpio === "function") irAlInicioLimpio();
-      submenuEmprendedoresEl.classList.add("hidden");
+  submenuEmprendedoresEl.querySelectorAll("[data-rama-emp]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const rama = btn.getAttribute("data-rama-emp") || "";
+      if (!rama) return;
+      ramaEmprendedorSeleccionada = rama;
+      // Importante: NO ocultamos submenuEmprendedoresEl ni salimos de vista-rubros; abrimos el submenú del submenú ahí mismo
+      renderSuboficiosDeRama(rama);
     });
   });
 }
 
 if (btnEmprendedoresEl && submenuEmprendedoresEl) {
-  btnEmprendedoresEl.addEventListener("click", () => {
-    const seVaAAbrir = submenuEmprendedoresEl.classList.contains("hidden");
-    if (seVaAAbrir) {
-      renderSubmenuEmprendedores();
+  btnEmprendedoresEl.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const estaOculto = submenuEmprendedoresEl.classList.contains("hidden");
+    if (estaOculto) {
+      renderRamasEmprendedores();
       submenuEmprendedoresEl.classList.remove("hidden");
     } else {
       submenuEmprendedoresEl.classList.add("hidden");
@@ -1540,19 +1704,156 @@ if (btnEmprendedoresEl && submenuEmprendedoresEl) {
   });
 }
 
-const btnLimpiarFiltroEl = document.getElementById("btn-rubro-todos");
-if (btnLimpiarFiltroEl && submenuEmprendedoresEl) {
-  btnLimpiarFiltroEl.addEventListener("click", () => {
-    submenuEmprendedoresEl.classList.add("hidden");
-  });
+document.getElementById("btn-rubro-todos")?.addEventListener("click", () => {
+  submenuEmprendedoresEl?.classList.add("hidden");
+});
+
+document.getElementById("btn-volver-rubros")?.addEventListener("click", () => {
+  submenuEmprendedoresEl?.classList.add("hidden");
+});
+
+// --- 2) REGISTRO: Tipo de cuenta -> Rama -> Submenú de Oficios -> Otro ---
+const regTipoCuentaEl = document.getElementById("reg-tipo-cuenta");
+const regOficioWrapEl = document.getElementById("reg-oficio-wrap");
+const regOficioEl = document.getElementById("reg-oficio");
+const regSuboficioWrapEl = document.getElementById("reg-suboficio-wrap");
+const regSuboficioEl = document.getElementById("reg-suboficio");
+const regOficioOtroWrapEl = document.getElementById("reg-oficio-otro-wrap");
+const regOficioOtroEl = document.getElementById("reg-oficio-otro");
+
+function poblarSelectRamas(selectEl, placeholderTxt) {
+  if (!selectEl) return;
+  const actual = selectEl.value;
+  const opts = Object.keys(ARBOL_EMPRENDEDORES).map((rama) => {
+    const ic = ARBOL_EMPRENDEDORES[rama].icono;
+    const esc = rama.replace(/"/g, "&quot;");
+    return `<option value="${esc}">${ic} ${rama}</option>`;
+  }).join("");
+  selectEl.innerHTML = `<option value="">${placeholderTxt}</option>${opts}`;
+  if (actual) selectEl.value = actual;
 }
 
-const btnVolverRubrosEl = document.getElementById("btn-volver-rubros");
-if (btnVolverRubrosEl && submenuEmprendedoresEl) {
-  btnVolverRubrosEl.addEventListener("click", () => {
-    submenuEmprendedoresEl.classList.add("hidden");
-  });
+function poblarSelectSuboficios(selectEl, rama, placeholderTxt) {
+  if (!selectEl) return;
+  const datos = ARBOL_EMPRENDEDORES[rama];
+  if (!datos) {
+    selectEl.innerHTML = `<option value="">${placeholderTxt}</option>`;
+    return;
+  }
+  const opts = (datos.suboficios || []).map((sub) => {
+    const esc = sub.nombre.replace(/"/g, "&quot;");
+    return `<option value="${esc}">${sub.icono} ${sub.nombre}</option>`;
+  }).join("");
+  selectEl.innerHTML = `<option value="">${placeholderTxt}</option>${opts}`;
 }
+
+function actualizarCamposRegistroEmprendedor() {
+  const esEmprendedor = regTipoCuentaEl?.value === "emprendedores";
+  regOficioWrapEl?.classList.toggle("hidden", !esEmprendedor);
+
+  if (!esEmprendedor) {
+    if (regOficioEl) regOficioEl.value = "";
+    regSuboficioWrapEl?.classList.add("hidden");
+    if (regSuboficioEl) regSuboficioEl.value = "";
+    regOficioOtroWrapEl?.classList.add("hidden");
+    if (regOficioOtroEl) regOficioOtroEl.value = "";
+    return;
+  }
+
+  poblarSelectRamas(regOficioEl, "Seleccioná el rubro...");
+  const rama = regOficioEl?.value || "";
+  regSuboficioWrapEl?.classList.toggle("hidden", !rama);
+
+  if (!rama) {
+    if (regSuboficioEl) regSuboficioEl.value = "";
+    regOficioOtroWrapEl?.classList.add("hidden");
+    return;
+  }
+
+  const subActual = regSuboficioEl?.value || "";
+  poblarSelectSuboficios(regSuboficioEl, rama, "Seleccioná tu oficio...");
+  if (subActual) regSuboficioEl.value = subActual;
+
+  const mostrarOtro = rama === "Otro" || regSuboficioEl?.value === "Otro";
+  regOficioOtroWrapEl?.classList.toggle("hidden", !mostrarOtro);
+  if (!mostrarOtro && regOficioOtroEl) regOficioOtroEl.value = "";
+}
+
+regTipoCuentaEl?.addEventListener("change", actualizarCamposRegistroEmprendedor);
+regOficioEl?.addEventListener("change", actualizarCamposRegistroEmprendedor);
+regSuboficioEl?.addEventListener("change", actualizarCamposRegistroEmprendedor);
+
+// --- 3) VIDRIERA: Modo Comercio / Emprendedores -> Rama -> Submenú de Oficios -> Otro ---
+const vidModoEmpEl = document.getElementById("vid-modo-emp");
+const vidRamaEmpWrapEl = document.getElementById("vid-rama-emp-wrap");
+const vidRamaEmpEl = document.getElementById("vid-rama-emp");
+const vidOficioEmpWrapEl = document.getElementById("vid-oficio-emp-wrap");
+const vidOficioEmpEl = document.getElementById("vid-oficio-emp");
+const vidOficioOtroEmpWrapEl = document.getElementById("vid-oficio-otro-emp-wrap");
+const vidOficioOtroEmpEl = document.getElementById("vid-oficio-otro-emp");
+
+function actualizarCamposVidrieraEmprendedor() {
+  const esEmp = vidModoEmpEl?.value === "emprendedores";
+  vidRamaEmpWrapEl?.classList.toggle("hidden", !esEmp);
+
+  if (!esEmp) {
+    vidOficioEmpWrapEl?.classList.add("hidden");
+    vidOficioOtroEmpWrapEl?.classList.add("hidden");
+    return;
+  }
+
+  poblarSelectRamas(vidRamaEmpEl, "Seleccioná un rubro...");
+  const rama = vidRamaEmpEl?.value || "";
+  vidOficioEmpWrapEl?.classList.toggle("hidden", !rama);
+
+  if (!rama) {
+    vidOficioOtroEmpWrapEl?.classList.add("hidden");
+    return;
+  }
+
+  const subPrev = vidOficioEmpEl?.value || "";
+  poblarSelectSuboficios(vidOficioEmpEl, rama, "Seleccioná el oficio...");
+  if (subPrev) vidOficioEmpEl.value = subPrev;
+
+  const esOtro = rama === "Otro" || vidOficioEmpEl?.value === "Otro";
+  vidOficioOtroEmpWrapEl?.classList.toggle("hidden", !esOtro);
+}
+
+function obtenerRubroFinalVidriera() {
+  const baseRubro = (typeof vidRubroSelectEl !== "undefined" ? vidRubroSelectEl?.value : "") || "";
+  if (vidModoEmpEl?.value !== "emprendedores") {
+    return baseRubro.trim();
+  }
+  const rama = (vidRamaEmpEl?.value || "").trim();
+  const sub = (vidOficioEmpEl?.value || "").trim();
+  const otroTxt = (vidOficioOtroEmpEl?.value || "").trim();
+
+  if (otroTxt) return otroTxt;
+  if (sub && sub !== "Otro") return sub;
+  if (rama && rama !== "Otro") return rama;
+  return baseRubro.trim();
+}
+
+vidModoEmpEl?.addEventListener("change", actualizarCamposVidrieraEmprendedor);
+vidRamaEmpEl?.addEventListener("change", actualizarCamposVidrieraEmprendedor);
+vidOficioEmpEl?.addEventListener("change", actualizarCamposVidrieraEmprendedor);
+
+// Refuerzo en submit de form-vidriera para que guarde el oficio/emprendimiento elegido si está en modo emprendedores
+document.getElementById("form-vidriera")?.addEventListener("submit", () => {
+  if (vidModoEmpEl?.value === "emprendedores") {
+    const finalRubro = obtenerRubroFinalVidriera();
+    if (finalRubro && typeof vidRubroSelectEl !== "undefined" && vidRubroSelectEl) {
+      let opt = Array.from(vidRubroSelectEl.options).find((o) => o.value === finalRubro);
+      if (!opt) {
+        opt = document.createElement("option");
+        opt.value = finalRubro;
+        opt.textContent = finalRubro;
+        vidRubroSelectEl.appendChild(opt);
+      }
+      vidRubroSelectEl.value = finalRubro;
+    }
+  }
+}, true);
     const vidRubroSelectEl = document.getElementById("vid-rubro");
     const vistaCuponesPrioridadEl = document.getElementById("vista-cupones-prioridad");
     const listaCuponesPrioridadEl = document.getElementById("lista-cupones-prioridad");
@@ -2483,11 +2784,8 @@ if (typeof mapaPrincipal !== "undefined" && mapaPrincipal && Number.isFinite(lat
         }
       }
     }
-const regTipoCuentaEl = document.getElementById("reg-tipo-cuenta");
-const regOficioWrapEl = document.getElementById("reg-oficio-wrap");
-const regOficioEl = document.getElementById("reg-oficio");
-const regOficioOtroWrapEl = document.getElementById("reg-oficio-otro-wrap");
-const regOficioOtroEl = document.getElementById("reg-oficio-otro");
+
+
 
 function actualizarCamposRegistroEmprendedor() {
   const esEmprendedor = regTipoCuentaEl?.value === "emprendedores";
