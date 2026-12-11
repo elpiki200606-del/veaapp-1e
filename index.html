@@ -958,9 +958,11 @@
         <button type="button" class="btn" id="btn-volver-rubros">← Volver al inicio</button>
       </div>
       <p class="subtexto" style="margin-bottom:10px;">Tocá un rubro para mostrar sus pines y vidrieras en el mapa.</p>
-      <div class="fila-input">
-        <button type="button" class="btn" id="btn-rubro-todos">Limpiar filtro</button>
-      </div>
+      <div class="fila-input" style="gap:8px; flex-wrap:wrap;">
+  <button type="button" class="btn" id="btn-rubro-todos">Limpiar filtro</button>
+  <button type="button" class="btn" id="btn-emprendedores">Emprendedores</button>
+</div>
+<div id="submenu-emprendedores" class="rubros-grid hidden" style="margin-top:10px;"></div>
       <div id="lista-rubros-dinamica" class="rubros-grid"></div>
     </section>
 
@@ -1476,6 +1478,63 @@
     const chromeInicioEl = document.getElementById("chrome-inicio");
     const vistaRubrosEl = document.getElementById("vista-rubros");
     const listaRubrosDinamicaEl = document.getElementById("lista-rubros-dinamica");
+    const btnEmprendedoresEl = document.getElementById("btn-emprendedores");
+const submenuEmprendedoresEl = document.getElementById("submenu-emprendedores");
+
+const OFICIOS_EMPRENDEDORES = [
+  "Construcción",
+  "Herrería / Carpintería",
+  "Climatización",
+  "Mantenimiento / Hogar",
+  "Automotor",
+  "Tecnología / Soporte",
+  "Otro"
+];
+
+function renderSubmenuEmprendedores() {
+  if (!submenuEmprendedoresEl) return;
+  submenuEmprendedoresEl.innerHTML = OFICIOS_EMPRENDEDORES.map((oficio) => {
+    const activa = typeof normalizarTexto === "function" && typeof rubroActivo !== "undefined" && normalizarTexto(rubroActivo) === normalizarTexto(oficio) ? " activo" : "";
+    const valorSeguro = oficio.replace(/"/g, "&quot;");
+    return `<button type="button" class="btn-rubro-item${activa}" data-oficio="${valorSeguro}">🛠️ ${oficio}</button>`;
+  }).join("");
+
+  submenuEmprendedoresEl.querySelectorAll("[data-oficio]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const elegido = btn.getAttribute("data-oficio") || "";
+      if (typeof cerrarDetalleVidrieraPublica === "function") cerrarDetalleVidrieraPublica();
+      if (typeof window.aplicarFiltroRubro === "function") window.aplicarFiltroRubro(elegido);
+      if (typeof irAlInicioLimpio === "function") irAlInicioLimpio();
+      submenuEmprendedoresEl.classList.add("hidden");
+    });
+  });
+}
+
+if (btnEmprendedoresEl && submenuEmprendedoresEl) {
+  btnEmprendedoresEl.addEventListener("click", () => {
+    const seVaAAbrir = submenuEmprendedoresEl.classList.contains("hidden");
+    if (seVaAAbrir) {
+      renderSubmenuEmprendedores();
+      submenuEmprendedoresEl.classList.remove("hidden");
+    } else {
+      submenuEmprendedoresEl.classList.add("hidden");
+    }
+  });
+}
+
+const btnLimpiarFiltroEl = document.getElementById("btn-rubro-todos");
+if (btnLimpiarFiltroEl && submenuEmprendedoresEl) {
+  btnLimpiarFiltroEl.addEventListener("click", () => {
+    submenuEmprendedoresEl.classList.add("hidden");
+  });
+}
+
+const btnVolverRubrosEl = document.getElementById("btn-volver-rubros");
+if (btnVolverRubrosEl && submenuEmprendedoresEl) {
+  btnVolverRubrosEl.addEventListener("click", () => {
+    submenuEmprendedoresEl.classList.add("hidden");
+  });
+}
     const vidRubroSelectEl = document.getElementById("vid-rubro");
     const vistaCuponesPrioridadEl = document.getElementById("vista-cupones-prioridad");
     const listaCuponesPrioridadEl = document.getElementById("lista-cupones-prioridad");
