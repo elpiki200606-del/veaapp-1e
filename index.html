@@ -1635,6 +1635,12 @@ function aplicarFiltroOficioFinal(oficioElegido) {
   if (typeof construirListadoRubros === "function") {
     construirListadoRubros();
   }
+  const vRubros = document.getElementById("vista-rubros");
+  const vPrincipal = document.getElementById("vista-principal");
+  const cInicio = document.getElementById("chrome-inicio");
+  if (vRubros) vRubros.classList.add("hidden");
+  if (vPrincipal) vPrincipal.classList.remove("hidden");
+  if (cInicio) cInicio.classList.remove("hidden");
   if (typeof ejecutarBusquedaInput === "function") {
     ejecutarBusquedaInput();
   }
